@@ -1,31 +1,109 @@
+
 /* =========================================================
-   НОВОГОДНЕЕ ОФОРМЛЕНИЕ
-   Файл собирается билдером. Все правила действуют только при
-   class="theme-newyear" на <body>, поэтому обычный вид сайта
-   не меняется: уберите класс - и останется прежний дизайн.
+   ЗИМНЕЕ ОФОРМЛЕНИЕ - «СИНЯЯ ЗИМА»
+   Файл собирается билдером (sitegen.py).
+   Все правила действуют только при class="theme-newyear" на <body>:
+   уберите класс - и останется прежний дизайн сайта.
    ========================================================= */
 
-/* ---------------- Палитра ---------------- */
+/* ---------------- Палитра: холодный синий + золото ---------------- */
 body.theme-newyear{
-  --bg:#070d12;
-  --bg-2:#0a141b;
-  --surface:#0e1a22;
-  --surface-2:#132531;
-  --line:rgba(186,222,246,.14);
-  --text:#f5f8fa;
-  --muted:#9fb3c1;
-  --accent:#e9c46a;
-  --accent-soft:rgba(233,196,106,.18);
+  --bg:#040c18;
+  --bg-2:#071527;
+  --surface:#0a1e35;
+  --surface-2:#0f2a47;
+  --line:rgba(140,195,255,.16);
+  --text:#edf5ff;
+  --muted:#8fadcb;
+  --accent:#7cc8f4;
+  --accent-soft:rgba(124,200,244,.16);
 
-  --ny-gold:#e9c46a;
-  --ny-gold-hi:#f6e0a4;
-  --ny-ice:#9fd8f0;
-  --ny-flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9c46a' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M12 2.4v19.2M2.4 12h19.2M5.2 5.2l13.6 13.6M18.8 5.2L5.2 18.8'/%3E%3C/svg%3E");
+  --ny-gold:#ecc75f;
+  --ny-gold-hi:#f8e3a4;
+  --ny-ice:#7cc8f4;
+  --ny-ice-hi:#c3e8ff;
+  --ny-deep:#030a15;
 
-  background:#070d12;
+  --ny-flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecc75f' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M12 2.4v19.2M2.4 12h19.2M5.2 5.2l13.6 13.6M18.8 5.2L5.2 18.8'/%3E%3C/svg%3E");
+  --ny-flake-ice:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cc8f4' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M12 2.4v19.2M2.4 12h19.2M5.2 5.2l13.6 13.6M18.8 5.2L5.2 18.8'/%3E%3C/svg%3E");
+
+  background:
+    radial-gradient(1100px 700px at 50% -14%, rgba(64,142,224,.28), transparent 62%),
+    radial-gradient(900px 560px at 10% 2%, rgba(96,196,244,.14), transparent 60%),
+    radial-gradient(900px 620px at 92% 0%, rgba(108,132,236,.16), transparent 62%),
+    linear-gradient(180deg,#061224 0%,#071a30 34%,#050f1e 70%,#030a15 100%);
+  color:var(--text);
+}
+@media (min-width:900px){
+  body.theme-newyear{background-attachment:fixed}
 }
 
-/* ---------------- Снег ---------------- */
+/* ---------------- Слой оформления: сияние, мороз, боке ---------------- */
+.ny-fx{
+  position:fixed;inset:0;z-index:55;overflow:hidden;
+  pointer-events:none;
+}
+.ny-fx span{position:absolute;inset:0;display:block}
+
+/* северное сияние */
+.ny-fx span:nth-child(1){
+  inset:-16vh 0 auto 0;height:70vh;
+  background:
+    radial-gradient(46% 60% at 26% 46%, rgba(52,170,255,.30), transparent 70%),
+    radial-gradient(40% 54% at 52% 34%, rgba(70,130,250,.38), transparent 72%),
+    radial-gradient(44% 58% at 76% 50%, rgba(130,115,240,.24), transparent 72%);
+  filter:blur(46px);
+  mix-blend-mode:screen;
+  opacity:.5;
+  animation:ny-aurora 26s ease-in-out infinite alternate;
+}
+@keyframes ny-aurora{
+  0%{transform:translate3d(-4%,0,0) scale(1.02);opacity:.42}
+  50%{transform:translate3d(3%,2%,0) scale(1.07);opacity:.64}
+  100%{transform:translate3d(-2%,-1%,0) scale(1.03);opacity:.5}
+}
+
+/* мороз по краям экрана */
+.ny-fx span:nth-child(2){
+  background:
+    radial-gradient(120% 78% at 0% 0%, rgba(198,232,255,.13), transparent 52%),
+    radial-gradient(120% 78% at 100% 0%, rgba(198,232,255,.10), transparent 52%),
+    radial-gradient(150% 70% at 50% 112%, rgba(160,205,255,.11), transparent 58%);
+}
+
+/* холодные боке-огни */
+.ny-fx span:nth-child(3){
+  background-image:
+    radial-gradient(3.6vmin 3.6vmin at 14% 24%, rgba(180,225,255,.22), transparent 70%),
+    radial-gradient(2.6vmin 2.6vmin at 78% 16%, rgba(150,205,255,.18), transparent 70%),
+    radial-gradient(4.4vmin 4.4vmin at 88% 62%, rgba(130,190,240,.15), transparent 70%),
+    radial-gradient(3vmin 3vmin at 40% 78%, rgba(180,225,255,.16), transparent 70%);
+  filter:blur(2px);
+  mix-blend-mode:screen;
+  opacity:.7;
+  animation:ny-bokeh 18s ease-in-out infinite alternate;
+}
+@keyframes ny-bokeh{
+  0%{transform:translateY(0) scale(1)}
+  100%{transform:translateY(-16px) scale(1.05)}
+}
+
+/* крупные близкие снежинки */
+.ny-fx span:nth-child(4){
+  inset:-100vh 0 0 0;
+  background-image:
+    radial-gradient(4px 4px at 18% 30%, rgba(255,255,255,.85), transparent 100%),
+    radial-gradient(3.4px 3.4px at 62% 8%, rgba(235,248,255,.8), transparent 100%),
+    radial-gradient(4.6px 4.6px at 84% 54%, rgba(255,255,255,.75), transparent 100%),
+    radial-gradient(3px 3px at 38% 82%, rgba(235,248,255,.7), transparent 100%);
+  background-size:520px 520px;
+  filter:blur(1.1px);
+  opacity:.5;
+  animation:ny-fall-c 34s linear infinite;
+}
+@keyframes ny-fall-c{from{transform:translateY(0)}to{transform:translateY(520px)}}
+
+/* ---------------- Снегопад ---------------- */
 body.theme-newyear::before,
 body.theme-newyear::after{
   content:"";position:fixed;left:0;right:0;top:-100vh;bottom:0;
@@ -35,28 +113,31 @@ body.theme-newyear::after{
 }
 body.theme-newyear::before{
   background-image:
-    radial-gradient(2.2px 2.2px at 14px 20px, rgba(255,255,255,.92), transparent 100%),
-    radial-gradient(1.7px 1.7px at 78px 98px, rgba(214,236,255,.72), transparent 100%),
-    radial-gradient(2.6px 2.6px at 142px 46px, rgba(255,255,255,.82), transparent 100%),
-    radial-gradient(1.5px 1.5px at 198px 134px, rgba(255,255,255,.55), transparent 100%);
-  background-size:240px 240px;
-  animation:ny-fall-a 24s linear infinite;
-  opacity:.8;
+    radial-gradient(2.2px 2.2px at 14px 20px, rgba(255,255,255,.95), transparent 100%),
+    radial-gradient(1.7px 1.7px at 78px 98px, rgba(214,236,255,.8), transparent 100%),
+    radial-gradient(2.6px 2.6px at 142px 46px, rgba(255,255,255,.88), transparent 100%),
+    radial-gradient(1.5px 1.5px at 198px 134px, rgba(255,255,255,.62), transparent 100%),
+    radial-gradient(2px 2px at 232px 74px, rgba(220,240,255,.78), transparent 100%),
+    radial-gradient(1.9px 1.9px at 54px 172px, rgba(255,255,255,.7), transparent 100%);
+  background-size:260px 260px;
+  animation:ny-fall-a 26s linear infinite;
+  opacity:.85;
 }
 body.theme-newyear::after{
   background-image:
-    radial-gradient(1.3px 1.3px at 32px 62px, rgba(255,255,255,.68), transparent 100%),
-    radial-gradient(1.2px 1.2px at 162px 22px, rgba(200,230,255,.58), transparent 100%),
-    radial-gradient(1.6px 1.6px at 92px 172px, rgba(255,255,255,.62), transparent 100%);
-  background-size:180px 180px;
-  animation:ny-fall-b 17s linear infinite;
-  opacity:.55;
+    radial-gradient(1.3px 1.3px at 32px 62px, rgba(255,255,255,.72), transparent 100%),
+    radial-gradient(1.2px 1.2px at 162px 22px, rgba(200,230,255,.62), transparent 100%),
+    radial-gradient(1.6px 1.6px at 92px 172px, rgba(255,255,255,.66), transparent 100%),
+    radial-gradient(1.5px 1.5px at 210px 108px, rgba(210,235,255,.55), transparent 100%);
+  background-size:190px 190px;
+  animation:ny-fall-b 18s linear infinite;
+  opacity:.6;
 }
-@keyframes ny-fall-a{from{transform:translateY(0)}to{transform:translateY(240px)}}
-@keyframes ny-fall-b{from{transform:translateY(0)}to{transform:translateY(180px)}}
+@keyframes ny-fall-a{from{transform:translateY(0)}to{transform:translateY(260px)}}
+@keyframes ny-fall-b{from{transform:translateY(0)}to{transform:translateY(190px)}}
 
 /* ---------------- Гирлянда в шапке ---------------- */
-body.theme-newyear .site-header.is-scrolled{background:rgba(7,13,18,.86)}
+body.theme-newyear .site-header.is-scrolled{background:rgba(4,12,24,.88)}
 body.theme-newyear .site-header::before,
 body.theme-newyear .site-header::after{
   content:"";position:absolute;left:0;right:0;height:9px;
@@ -64,16 +145,17 @@ body.theme-newyear .site-header::after{
 }
 body.theme-newyear .site-header::before{
   bottom:-3px;
-  background-image:radial-gradient(circle at 50% 50%, rgba(255,232,168,.98) 0 2px, rgba(255,196,92,.5) 2.6px, transparent 4px);
+  background-image:radial-gradient(circle at 50% 50%, rgba(255,236,180,.98) 0 2px, rgba(240,190,80,.5) 2.6px, transparent 4px);
   background-size:27px 9px;
-  filter:drop-shadow(0 0 6px rgba(255,205,110,.8));
+  filter:drop-shadow(0 0 7px rgba(240,190,90,.85));
   animation:ny-twinkle 2.8s ease-in-out infinite;
 }
 body.theme-newyear .site-header::after{
   bottom:1px;
-  background-image:radial-gradient(circle at 50% 50%, rgba(214,240,255,.95) 0 1.6px, transparent 3.4px);
-  background-size:41px 9px;
-  filter:drop-shadow(0 0 5px rgba(160,220,255,.75));
+  height:11px;
+  background-image:radial-gradient(circle at 50% 50%, rgba(200,235,255,.95) 0 1.7px, transparent 3.6px);
+  background-size:41px 11px;
+  filter:drop-shadow(0 0 7px rgba(124,200,244,.9));
   animation:ny-twinkle 2.8s ease-in-out infinite;
   animation-delay:-1.1s;
 }
@@ -83,9 +165,9 @@ body.theme-newyear .site-header::after{
 body.theme-newyear .cat-topbar::after{
   content:"";position:absolute;left:0;right:0;bottom:-3px;height:9px;
   pointer-events:none;background-repeat:repeat-x;
-  background-image:radial-gradient(circle at 50% 50%, rgba(255,232,168,.98) 0 2px, rgba(255,196,92,.5) 2.6px, transparent 4px);
+  background-image:radial-gradient(circle at 50% 50%, rgba(255,236,180,.98) 0 2px, rgba(240,190,80,.5) 2.6px, transparent 4px);
   background-size:27px 9px;
-  filter:drop-shadow(0 0 6px rgba(255,205,110,.8));
+  filter:drop-shadow(0 0 7px rgba(240,190,90,.85));
   animation:ny-twinkle 2.8s ease-in-out infinite;
 }
 
@@ -109,79 +191,113 @@ body.theme-newyear .brand-dot{
   margin:0 0 18px;padding:7px 17px;border-radius:999px;
   font-family:var(--font-body);font-size:11.5px;font-weight:600;
   letter-spacing:.16em;text-transform:uppercase;line-height:1.2;
-  color:#0d1319;
-  background:linear-gradient(135deg,#f9e7b4,#e9c46a 55%,#d8ab4e);
-  box-shadow:0 0 28px -6px rgba(233,196,106,.8), inset 0 1px 0 rgba(255,255,255,.5);
+  color:#08131f;
+  background:linear-gradient(135deg,#fdf1c4,#ecc75f 55%,#d9ae45);
+  box-shadow:0 0 30px -6px rgba(236,199,95,.85), inset 0 1px 0 rgba(255,255,255,.55);
 }
 .ny-badge.is-ny-on{display:inline-flex}
-.ny-badge::before{content:"\2744";font-size:13px;letter-spacing:0;line-height:1}
+.ny-badge::before{content:"❄";font-size:13px;letter-spacing:0;line-height:1}
 
 /* ---------------- Главный экран ---------------- */
+/* холодная тонировка фонового фото: тёплый закат уводим в зимнюю синеву */
+body.theme-newyear .hero.has-photo .hero-media{
+  filter:saturate(.78) brightness(.96) contrast(1.03);
+}
+body.theme-newyear .hero-media::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(10,34,68,.40) 0%, rgba(8,26,54,.22) 46%, rgba(4,14,30,.72) 100%),
+    radial-gradient(98% 72% at 50% 0%, rgba(52,130,225,.30), transparent 72%);
+  mix-blend-mode:multiply;
+}
 body.theme-newyear .hero::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(760px 420px at 18% 14%, rgba(233,196,106,.16), transparent 66%),
-    radial-gradient(720px 440px at 84% 92%, rgba(159,216,240,.13), transparent 66%);
+    radial-gradient(760px 420px at 16% 16%, rgba(110,185,255,.20), transparent 66%),
+    radial-gradient(620px 380px at 78% 10%, rgba(150,205,255,.16), transparent 68%),
+    radial-gradient(720px 440px at 82% 92%, rgba(80,140,225,.18), transparent 66%),
+    radial-gradient(520px 300px at 50% 108%, rgba(190,230,255,.10), transparent 70%);
 }
-body.theme-newyear .eyebrow{color:var(--ny-gold)}
-body.theme-newyear .hero h1 em{color:var(--ny-gold-hi)}
-body.theme-newyear .hero-facts{border-top-color:rgba(233,196,106,.28)}
-
-/* зимняя «пороша» по нижнему краю главного экрана */
+/* холодная «пороша» по нижнему краю */
 body.theme-newyear .hero::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:190px;
+  content:"";position:absolute;left:0;right:0;bottom:0;height:210px;
   z-index:0;pointer-events:none;
   background:linear-gradient(180deg,
-    rgba(210,236,252,0) 0%,
-    rgba(210,236,252,.05) 50%,
-    rgba(226,244,255,.13) 100%);
+    rgba(190,225,255,0) 0%,
+    rgba(190,225,255,.05) 45%,
+    rgba(214,238,255,.14) 100%);
 }
+body.theme-newyear .eyebrow{color:var(--ny-ice)}
+body.theme-newyear .hero h1 em{color:var(--ny-gold-hi)}
+body.theme-newyear .hero-facts{border-top-color:rgba(124,200,244,.28)}
+body.theme-newyear .hero-facts strong{color:#fff}
+
+/* ---------------- Разделы ---------------- */
+body.theme-newyear .section-alt{
+  position:relative;
+  background:linear-gradient(180deg,rgba(8,24,42,.94),rgba(6,18,33,.94));
+  border-top-color:rgba(140,195,255,.14);
+  border-bottom-color:rgba(140,195,255,.14);
+}
+body.theme-newyear .section-alt::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:44px;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(214,238,255,.10),transparent);
+}
+body.theme-newyear .section-head h2{color:#f8fcff}
+body.theme-newyear .section-sub{color:#9db9d6}
 
 /* снежинка после заголовков разделов */
 body.theme-newyear .section-head h2::after{
   content:"";display:inline-block;width:.5em;height:.5em;margin-left:.45em;
-  vertical-align:middle;opacity:.4;
-  background-image:var(--ny-flake);
+  vertical-align:middle;opacity:.5;
+  background-image:var(--ny-flake-ice);
   background-size:contain;background-repeat:no-repeat;
 }
 
-/* ---------------- Разделы ---------------- */
-body.theme-newyear .section-alt{
-  background:linear-gradient(180deg,rgba(10,20,27,.94),rgba(8,16,22,.94));
-  border-top-color:rgba(186,222,246,.12);
-  border-bottom-color:rgba(186,222,246,.12);
-}
-body.theme-newyear .section-head h2{color:#fbfdfe}
-
 /* ---------------- Кнопки ---------------- */
 body.theme-newyear .btn-primary{
-  background:linear-gradient(135deg,#f9e7b4,#e9c46a 55%,#dcb055);
-  color:#12171c;
-  box-shadow:0 0 30px -8px rgba(233,196,106,.85);
+  background:linear-gradient(135deg,#fdf1c4,#ecc75f 55%,#dcb050);
+  color:#0b1420;
+  box-shadow:0 0 34px -8px rgba(236,199,95,.9);
 }
 body.theme-newyear .btn-primary:hover{
-  background:linear-gradient(135deg,#fdf1c9,#f0d184 55%,#e2b95f);
+  background:linear-gradient(135deg,#fff8d8,#f4d67c 55%,#e3bb5c);
+  box-shadow:0 0 40px -6px rgba(236,199,95,1);
 }
-body.theme-newyear .btn-ghost{border-color:rgba(233,196,106,.42)}
-body.theme-newyear .btn-ghost:hover{border-color:var(--ny-gold);color:var(--ny-gold-hi)}
+body.theme-newyear .btn-ghost{
+  border-color:rgba(124,200,244,.45);
+  color:#dceeff;
+}
+body.theme-newyear .btn-ghost:hover{
+  border-color:var(--ny-ice);
+  color:#fff;
+  background:rgba(124,200,244,.10);
+}
 
 /* ---------------- Фильтры ---------------- */
-body.theme-newyear .filter{border-color:rgba(186,222,246,.14)}
-body.theme-newyear .filter:hover{border-color:rgba(233,196,106,.55);color:var(--ny-gold-hi)}
+body.theme-newyear .filter{
+  border-color:rgba(140,195,255,.18);
+  color:#a8c2dd;
+}
+body.theme-newyear .filter:hover{
+  border-color:rgba(124,200,244,.6);
+  color:#e6f5ff;
+}
 body.theme-newyear .filter.is-active{
-  background:rgba(233,196,106,.16);
-  border-color:rgba(233,196,106,.6);
-  color:var(--ny-gold-hi);
+  background:rgba(124,200,244,.16);
+  border-color:rgba(124,200,244,.65);
+  color:#d9f0ff;
 }
 
 /* ---------------- Галерея ---------------- */
 body.theme-newyear .gallery-item{
-  border-color:rgba(186,222,246,.12);
+  border-color:rgba(140,195,255,.14);
   background:var(--surface);
 }
 body.theme-newyear .gallery-item:hover{
-  border-color:rgba(233,196,106,.55);
-  box-shadow:0 26px 60px -30px rgba(233,196,106,.55);
+  border-color:rgba(124,200,244,.6);
+  box-shadow:0 26px 64px -30px rgba(92,170,240,.65);
 }
 
 /* ---------------- Карточки ---------------- */
@@ -190,48 +306,62 @@ body.theme-newyear .contact-card,
 body.theme-newyear .review,
 body.theme-newyear .price-card,
 body.theme-newyear .cat-card{
-  background:linear-gradient(180deg,rgba(19,37,49,.92),rgba(14,26,34,.92));
-  border-color:rgba(186,222,246,.13);
+  background:linear-gradient(180deg,rgba(13,36,60,.92),rgba(8,24,42,.92));
+  border-color:rgba(140,195,255,.15);
 }
 body.theme-newyear .gear-card:hover,
 body.theme-newyear .contact-card:hover,
 body.theme-newyear .price-card:hover,
 body.theme-newyear .cat-card:hover{
-  border-color:rgba(233,196,106,.5);
+  border-color:rgba(124,200,244,.55);
+  box-shadow:0 24px 56px -34px rgba(92,170,240,.7);
 }
-body.theme-newyear .gear-list li::before{background:var(--ny-gold)}
+body.theme-newyear .gear-label{color:var(--ny-ice)}
+body.theme-newyear .gear-list li::before{background:var(--ny-ice)}
 body.theme-newyear .review-stars-on{color:var(--ny-gold)}
+body.theme-newyear .review-series{color:var(--ny-ice)}
 body.theme-newyear .price-value{color:var(--ny-gold-hi)}
-body.theme-newyear .about-media{border-color:rgba(186,222,246,.14)}
+body.theme-newyear .price-name{color:#e7f2ff}
+body.theme-newyear .about-media{border-color:rgba(140,195,255,.16)}
+body.theme-newyear .contact-label{color:#8fb0cd}
+body.theme-newyear .contact-value{color:#f2f9ff}
 
 /* ---------------- Страницы категорий ---------------- */
 body.theme-newyear .cat-topbar{
-  background:linear-gradient(180deg,rgba(9,17,23,.96),rgba(7,13,18,.9));
-  border-bottom:1px solid rgba(186,222,246,.12);
+  background:linear-gradient(180deg,rgba(6,18,33,.97),rgba(4,12,24,.92));
+  border-bottom:1px solid rgba(140,195,255,.14);
 }
-body.theme-newyear .cat-cover{border-color:rgba(186,222,246,.14)}
+body.theme-newyear .cat-cover{border-color:rgba(140,195,255,.16)}
 body.theme-newyear .cat-thumb{
-  border-color:rgba(186,222,246,.12);
+  border-color:rgba(140,195,255,.14);
   transition:border-color .3s var(--ease),box-shadow .3s var(--ease);
 }
 body.theme-newyear .cat-thumb:hover{
-  border-color:rgba(233,196,106,.55);
-  box-shadow:0 22px 50px -26px rgba(233,196,106,.5);
+  border-color:rgba(124,200,244,.6);
+  box-shadow:0 22px 54px -26px rgba(92,170,240,.6);
 }
-body.theme-newyear .cat-count,
-body.theme-newyear .review-series{color:var(--ny-gold)}
-body.theme-newyear .btn-back{border-color:rgba(233,196,106,.4)}
+body.theme-newyear .cat-count{color:var(--ny-ice)}
+body.theme-newyear .cat-title{color:#f8fcff}
+body.theme-newyear .cat-crumbs a{color:#8fb0cd}
+body.theme-newyear .btn-back{
+  border-color:rgba(124,200,244,.4);
+  color:#dceeff;
+}
+body.theme-newyear .btn-back:hover{
+  border-color:var(--ny-ice);
+  background:rgba(124,200,244,.10);
+}
 
 /* ---------------- Подвал ---------------- */
 body.theme-newyear .site-footer{
-  background:linear-gradient(180deg,rgba(9,17,23,.9),#060b10);
-  border-top-color:rgba(233,196,106,.28);
+  background:linear-gradient(180deg,rgba(6,18,33,.92),#030a15);
+  border-top-color:rgba(124,200,244,.30);
 }
 .ny-footer-greeting{
   display:none;
   width:100%;
   margin-top:22px;padding-top:20px;
-  border-top:1px solid rgba(255,255,255,.08);
+  border-top:1px solid rgba(190,225,255,.10);
   text-align:center;
   font-family:var(--font-display);
   font-size:clamp(17px,2vw,21px);
@@ -240,27 +370,37 @@ body.theme-newyear .site-footer{
 .ny-footer-greeting.is-ny-on{display:block}
 
 /* ---------------- Просмотр фото ---------------- */
-body.theme-newyear .lightbox{background:rgba(5,10,14,.95)}
+body.theme-newyear .lightbox{background:rgba(3,10,21,.96)}
 body.theme-newyear .lightbox-btn:hover{
-  background:rgba(233,196,106,.18);
-  border-color:rgba(233,196,106,.55);
+  background:rgba(124,200,244,.18);
+  border-color:rgba(124,200,244,.6);
 }
 
-/* ---------------- Мобильные правки ---------------- */
+/* ---------------- Мобильные и слабые устройства ---------------- */
+@media (max-width:899px){
+  .ny-fx span:nth-child(1){filter:blur(30px);opacity:.42;animation:none}
+  .ny-fx span:nth-child(3){display:none}
+  .ny-fx span:nth-child(4){opacity:.38}
+  body.theme-newyear::before{opacity:.7}
+  body.theme-newyear::after{opacity:.45}
+}
 @media (max-width:820px){
-  body.theme-newyear .site-header::before,
-  body.theme-newyear .site-header::after{height:8px}
+  body.theme-newyear .site-header::before{height:8px}
+  body.theme-newyear .site-header::after{height:9px}
   .ny-badge{font-size:10.5px;padding:6px 13px}
 }
 
 /* ---------------- Уважение к настройкам движения ---------------- */
 @media (prefers-reduced-motion:reduce){
+  .ny-fx span,
   body.theme-newyear::before,
   body.theme-newyear::after,
   body.theme-newyear .brand-mark,
   body.theme-newyear .brand-dot,
   body.theme-newyear .site-header::before,
-  body.theme-newyear .site-header::after{animation:none !important}
+  body.theme-newyear .site-header::after,
+  body.theme-newyear .cat-topbar::after{animation:none !important}
+  .ny-fx span:nth-child(1){opacity:.35}
   body.theme-newyear::before,
-  body.theme-newyear::after{opacity:.35}
+  body.theme-newyear::after{opacity:.4}
 }
